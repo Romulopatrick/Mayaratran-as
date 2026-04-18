@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayara Victoria Tranças — Sua Coroa, Sua Identidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #080808;
+    --black2: #111111;
+    --gold: #C9A84C;
+    --gold2: #E8C97B;
+    --gold3: #F5E4A8;
+    --neon: #D4A843;
+    --neon2: #FF9D45;
+    --terra: #3D2B1F;
+    --terra2: #6B4226;
+    --terra3: #A0522D;
+    --cream: #F0E8D8;
+    --white: #FAF7F2;
+    --gray: #888;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ────────────────────────────────── */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%,-50%);
+    transition: transform .15s, width .3s, height .3s, background .3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-trail {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%,-50%);
+    transition: left .12s ease-out, top .12s ease-out, width .3s, height .3s;
+    opacity: .5;
+  }
+  a:hover ~ .cursor, button:hover ~ .cursor { width: 24px; height: 24px; }
+
+  /* ── INTRO OVERLAY ────────────────────────────────── */
+  #intro {
+    position: fixed; inset: 0;
+    background: var(--black);
+    z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    animation: introFade 0.8s ease 3.4s forwards;
+  }
+  @keyframes introFade {
+    to { opacity: 0; pointer-events: none; }
+  }
+
+  .intro-lines {
+    display: flex; flex-direction: column; gap: 2px; align-items: center;
+  }
+  .intro-line {
+    width: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    animation: expandLine 0.6s cubic-bezier(.4,0,.2,1) forwards;
+  }
+  .intro-line:nth-child(1) { animation-delay: 0.1s; }
+  .intro-line:nth-child(2) { animation-delay: 0.2s; width: 0; }
+  .intro-line:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes expandLine {
+    to { width: 280px; }
+  }
+
+  .intro-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-align: center;
+    line-height: 1;
+    margin: 20px 0;
+    opacity: 0;
+    animation: logoReveal 0.9s ease 0.5s forwards;
+  }
+  .intro-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(0.8rem, 2vw, 1.1rem);
+    letter-spacing: 0.5em;
+    color: var(--gold3);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: logoReveal 0.8s ease 1s forwards;
+  }
+  @keyframes logoReveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+  .intro-bar {
+    width: 0; height: 2px;
+    background: var(--gold);
+    margin-top: 30px;
+    animation: barGrow 1.2s ease 1.5s forwards;
+  }
+  @keyframes barGrow { to { width: 200px; } }
+
+  .intro-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--cream);
+    opacity: 0;
+    margin-top: 20px;
+    letter-spacing: 0.1em;
+    animation: logoReveal 0.8s ease 2s forwards;
+  }
+
+  /* ── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 22px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(8,8,8,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(4px);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    transition: all 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(8,8,8,0.97);
+    border-bottom-color: rgba(201,168,76,0.25);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    font-size: 0.6rem; letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px 20px;
+    text-decoration: none;
+    transition: all 0.3s;
+    background: transparent;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+  /* ── HERO ────────────────────────────────────────── */
+  #home {
+    height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(160,82,45,0.12) 0%, transparent 50%),
+      var(--black);
+  }
+
+  /* animated African kente pattern bg */
+  .kente-bg {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      repeating-linear-gradient(0deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(90deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 40px),
+      repeating-linear-gradient(45deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 56px);
+    animation: kenteDrift 20s linear infinite;
+  }
+  @keyframes kenteDrift {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(40px,40px); }
+  }
+
+  /* Hair lines SVG animation */
+  .hair-lines {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 5%;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 3.8s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 4s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+  .hero-title strong {
+    font-weight: 700;
+    display: block;
+    background: linear-gradient(135deg, var(--gold2), var(--neon2), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-divider {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 2rem auto;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 4.2s forwards;
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-style: italic;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 0.8s ease 4.4s forwards;
+    max-width: 500px; margin: 0 auto 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 4.6s forwards;
+  }
+
+  .btn-primary {
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    background: var(--gold);
+    color: var(--black);
+    padding: 18px 40px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.35s cubic-bezier(.4,0,.2,1);
+    position: relative; overflow: hidden;
+    display: inline-block;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold2);
+    transform: translateX(-100%);
+    transition: transform 0.35s;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold);
+    padding: 18px 40px;
+    text-decoration: none;
+    transition: all 0.35s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 5s forwards;
+  }
+  .hero-scroll span {
+    font-size: 0.55rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gray);
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse {
+    0%,100% { opacity: 0.3; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* Floating gold orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: orbFloat 8s ease-in-out infinite alternate;
+  }
+  .orb-1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15), transparent);
+    top: -100px; right: -100px;
+  }
+  .orb-2 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(160,82,45,0.2), transparent);
+    bottom: -50px; left: -50px;
+    animation-delay: -4s;
+  }
+  @keyframes orbFloat {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(30px, -30px) scale(1.1); }
+  }
+
+  /* ── SECTION COMMONS ──────────────────────────────── */
+  section { padding: 120px 5%; position: relative; overflow: hidden; }
+
+  .section-eyebrow {
+    font-size: 0.6rem; letter-spacing: 0.5em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-eyebrow::before {
+    content: ''; width: 40px; height: 1px; background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 300; line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── SOBRE ────────────────────────────────────────── */
+  #sobre {
+    background: var(--black2);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .sobre-visual {
+    position: relative; height: 600px;
+  }
+  .sobre-frame {
+    position: absolute; inset: 0;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: linear-gradient(135deg, var(--terra) 0%, var(--black2) 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .sobre-frame::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(201,168,76,0.03) 10px, rgba(201,168,76,0.03) 11px);
+  }
+  .sobre-pattern {
+    position: absolute; right: -30px; top: -30px;
+    width: 200px; height: 200px;
+    opacity: 0.15;
+  }
+  .sobre-pattern-2 {
+    position: absolute; left: -20px; bottom: -20px;
+    width: 150px; height: 150px;
+    opacity: 0.1;
+  }
+  .sobre-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 12rem;
+    color: var(--gold);
+    opacity: 0.06;
+    line-height: 1;
+    position: absolute; bottom: -20px; right: 10px;
+  }
+  .sobre-central-text {
+    position: relative; z-index: 2; text-align: center; padding: 40px;
+  }
+  .sobre-central-text .big-word {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .sobre-central-text .small-word {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--cream);
+    display: block;
+    margin-top: 8px;
+  }
+  .gold-accent-box {
+    position: absolute; top: 20px; left: 20px;
+    width: 60px; height: 60px;
+    border-top: 2px solid var(--gold); border-left: 2px solid var(--gold);
+  }
+  .gold-accent-box-br {
+    position: absolute; bottom: 20px; right: 20px;
+    width: 60px; height: 60px;
+    border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold);
+  }
+
+  .sobre-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+  }
+  .sobre-text p:first-of-type { font-size: 1.3rem; color: var(--white); opacity: 1; }
+  .sobre-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .stat { text-align: center; }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold); display: block;
+  }
+  .stat-label {
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gray); display: block; margin-top: 4px;
+  }
+
+  /* ── GALERIA ──────────────────────────────────────── */
+  #galeria { background: var(--black); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 8px; margin-top: 60px;
+  }
+  .gallery-item {
+    position: relative; overflow: hidden;
+    background: var(--black2);
+    cursor: pointer;
+  }
+  .gallery-item:first-child {
+    grid-row: span 2;
+    min-height: 600px;
+  }
+  .gallery-item:not(:first-child) { min-height: 290px; }
+
+  .gallery-placeholder {
+    width: 100%; height: 100%;
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+    transition: all 0.5s cubic-bezier(.4,0,.2,1);
+  }
+  .gallery-item:hover .gallery-placeholder {
+    transform: scale(1.05);
+  }
+
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(8,8,8,0.9) 100%);
+    opacity: 0; transition: opacity 0.4s;
+    display: flex; align-items: flex-end; padding: 24px;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-tag {
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 6px 12px; display: inline-block;
+  }
+
+  /* Gallery items with gradient backgrounds simulating photo themes */
+  .g1 { background: linear-gradient(135deg, #1a0f00 0%, #3d2b1f 30%, #0d0d0d 100%); }
+  .g2 { background: linear-gradient(135deg, #0d0d0d 0%, #2a1810 100%); }
+  .g3 { background: linear-gradient(135deg, #120800 0%, #1f1200 100%); }
+  .g4 { background: linear-gradient(225deg, #1a0a00 0%, #0d0d0d 100%); }
+  .g5 { background: linear-gradient(135deg, #0f0900 0%, #251800 100%); }
+
+  .gallery-icon {
+    width: 60px; height: 60px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+  }
+  .gallery-icon svg { width: 28px; height: 28px; }
+  .gallery-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic;
+    color: var(--cream); text-align: center;
+  }
+
+  /* Gold shimmer on gallery items */
+  .gallery-item::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(201,168,76,0.07) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 0.7s;
+  }
+  .gallery-item:hover::after { transform: translateX(100%); }
+
+  /* ── SERVIÇOS ─────────────────────────────────────── */
+  #servicos {
+    background: var(--black2);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; margin-top: 60px;
+    border: 1.5px solid rgba(201,168,76,0.1);
+  }
+  .service-card {
+    background: var(--black);
+    padding: 44px 36px;
+    position: relative; overflow: hidden;
+    transition: all 0.4s cubic-bezier(.4,0,.2,1);
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.06), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .service-card:hover { border-color: rgba(201,168,76,0.25); transform: translateY(-4px); }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem; color: var(--gold);
+    opacity: 0.12; line-height: 1;
+    position: absolute; top: 16px; right: 24px;
+    transition: opacity 0.4s;
+  }
+  .service-card:hover .service-number { opacity: 0.25; }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--terra), var(--terra2));
+    border-radius: 50%; display: flex;
+    align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .service-icon::after {
+    content: '';
+    position: absolute; inset: -1px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), transparent);
+    z-index: -1;
+  }
+
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem; letter-spacing: 0.05em;
+    color: var(--white); margin-bottom: 12px;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-name { color: var(--gold); }
+
+  .service-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; line-height: 1.7;
+    color: var(--gray); font-style: italic;
+  }
+
+  .service-price {
+    margin-top: 24px;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .service-tag {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 4px 10px; font-size: 0.55rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold3); margin-top: 8px;
+  }
+
+  /* ── AGENDAMENTO ──────────────────────────────────── */
+  #agendamento {
+    background: var(--black);
+    text-align: center;
+  }
+
+  .booking-box {
+    max-width: 700px; margin: 60px auto 0;
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 60px;
+    position: relative;
+    background: linear-gradient(135deg, rgba(61,43,31,0.3) 0%, rgba(8,8,8,1) 100%);
+  }
+  .booking-box::before {
+    content: '';
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    width: 100px; height: 2px; background: var(--gold);
+  }
+
+  .booking-icon {
+    width: 80px; height: 80px;
+    margin: 0 auto 32px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .booking-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 300;
+    margin-bottom: 1rem; line-height: 1.2;
+  }
+  .booking-title em { font-style: italic; color: var(--gold); }
+
+  .booking-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-style: italic;
+    color: var(--gray); margin-bottom: 2.5rem; line-height: 1.7;
+  }
+
+  .btn-whatsapp {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: linear-gradient(135deg, #1a7a3a, #25a550);
+    color: white; text-decoration: none;
+    padding: 20px 44px;
+    font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+    font-weight: 700;
+    transition: all 0.4s; position: relative; overflow: hidden;
+    font-family: 'Space Mono', monospace;
+  }
+  .btn-whatsapp::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #25a550, #1a7a3a);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .btn-whatsapp:hover::before { transform: scaleX(1); }
+  .btn-whatsapp span, .btn-whatsapp svg { position: relative; z-index: 1; }
+  .btn-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(37,165,80,0.3); }
+
+  .booking-note {
+    margin-top: 20px;
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* ── DEPOIMENTOS ──────────────────────────────────── */
+  #depoimentos {
+    background: var(--black2);
+    position: relative;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 60px;
+  }
+  .testimonial {
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 36px;
+    position: relative;
+    background: var(--black);
+    transition: border-color 0.4s, transform 0.4s;
+  }
+  .testimonial:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+
+  .testimonial::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem; line-height: 0.8;
+    color: var(--gold); opacity: 0.08;
+    position: absolute; top: 20px; right: 24px;
+  }
+
+  .stars {
+    display: flex; gap: 4px; margin-bottom: 20px;
+  }
+  .star { color: var(--gold); font-size: 0.8rem; }
+
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic;
+    line-height: 1.8; color: var(--cream);
+    margin-bottom: 24px;
+  }
+
+  .testimonial-author {
+    display: flex; align-items: center; gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--terra), var(--terra2));
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; color: var(--gold);
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--white);
+    display: block;
+  }
+  .author-role {
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray); display: block; margin-top: 2px;
+  }
+
+  /* ── CONTATO ──────────────────────────────────────── */
+  #contato {
+    background: var(--black);
+    position: relative;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px; margin-top: 60px;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 300;
+    margin-bottom: 2rem; line-height: 1.2;
+  }
+  .contact-info h3 em { color: var(--gold); font-style: italic; }
+
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 24px; padding-bottom: 24px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .contact-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+  }
+  .contact-label {
+    font-size: 0.55rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gray); display: block; margin-bottom: 4px;
+  }
+  .contact-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; color: var(--cream);
+  }
+
+  .social-links { margin-top: 40px; }
+  .social-links h4 {
+    font-size: 0.6rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 20px;
+  }
+  .social-grid { display: flex; gap: 12px; flex-wrap: wrap; }
+  .social-btn {
+    display: flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 10px 18px; text-decoration: none;
+    color: var(--cream); transition: all 0.3s;
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .contact-form { padding: 44px; border: 1px solid rgba(201,168,76,0.15); background: var(--black2); }
+  .contact-form h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; margin-bottom: 28px;
+    color: var(--white);
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-size: 0.55rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gray); margin-bottom: 8px;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; background: rgba(201,168,76,0.03);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: var(--white); padding: 14px 16px;
+    font-family: 'Space Mono', monospace; font-size: 0.8rem;
+    outline: none; transition: border-color 0.3s;
+    appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: rgba(201,168,76,0.5);
+  }
+  .form-group textarea { height: 100px; resize: none; }
+  .form-group select option { background: var(--black2); }
+  .btn-submit {
+    width: 100%; background: var(--gold);
+    color: var(--black); border: none; padding: 16px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    font-weight: 700; cursor: pointer; transition: all 0.3s;
+  }
+  .btn-submit:hover { background: var(--gold2); transform: translateY(-2px); }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  footer {
+    background: var(--black2);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 60px 5% 40px;
+  }
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 60px; flex-wrap: wrap; gap: 40px;
+  }
+  .footer-brand .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 0.15em;
+    color: var(--gold); display: block; margin-bottom: 12px;
+  }
+  .footer-brand .logo span { color: var(--white); }
+  .footer-brand p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-style: italic;
+    color: var(--gray); max-width: 280px; line-height: 1.7;
+  }
+  .footer-links h5 {
+    font-size: 0.55rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 0.8rem; color: var(--gray); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 30px; border-top: 1px solid rgba(201,168,76,0.1);
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 0.6rem; letter-spacing: 0.15em; color: var(--gray); }
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+  /* African pattern SVG decorators */
+  .afro-pattern {
+    position: absolute; pointer-events: none; opacity: 0.04;
+  }
+
+  /* ── MARQUEE ──────────────────────────────────────── */
+  .marquee-wrapper {
+    overflow: hidden; border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 16px 0; background: var(--black2);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 0.3em;
+    color: var(--gold); white-space: nowrap;
+    padding: 0 40px;
+  }
+  .marquee-item.light { color: rgba(201,168,76,0.25); }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    #sobre { grid-template-columns: 1fr; }
+    .sobre-visual { height: 300px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child { grid-column: span 2; min-height: 300px; }
+    .nav-links { display: none; }
+    .booking-box { padding: 36px 24px; }
+    .footer-top { flex-direction: column; }
+  }
+
+  /* Parallax layers */
+  .parallax-layer { will-change: transform; }
+
+  /* Gold dust particles */
+  .particles-canvas {
+    position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  }
+
+  /* Hover effect on service cards */
+  .service-card .shimmer {
+    position: absolute; inset: 0;
+    background: linear-gradient(105deg, transparent 40%, rgba(201,168,76,0.05) 50%, transparent 60%);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+  }
+  .service-card:hover .shimmer { transform: translateX(200%); }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- INTRO CINEMATIC -->
+<div id="intro">
+  <div class="intro-lines">
+    <div class="intro-line"></div>
+    <div class="intro-line"></div>
+    <div class="intro-line"></div>
+  </div>
+  <div class="intro-logo">Mayara Victoria</div>
+  <div class="intro-sub">Tranças · Arte · Identidade</div>
+  <div class="intro-bar"></div>
+  <div class="intro-tagline">Onde a tradição encontra a modernidade</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="nav-logo">MV<span>TRANÇAS</span></a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="https://wa.me/5511999999999" target="_blank" class="nav-cta">Agendar</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="kente-bg"></div>
+  <canvas class="particles-canvas" id="particlesCanvas"></canvas>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Animated SVG hair lines -->
+  <svg class="hair-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="hairGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:rgba(201,168,76,0);"/>
+        <stop offset="50%" style="stop-color:rgba(201,168,76,0.3);"/>
+        <stop offset="100%" style="stop-color:rgba(201,168,76,0);"/>
+      </linearGradient>
+      <linearGradient id="hairGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:rgba(255,157,69,0);"/>
+        <stop offset="50%" style="stop-color:rgba(255,157,69,0.15);"/>
+        <stop offset="100%" style="stop-color:rgba(255,157,69,0);"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,200 C200,150 400,400 600,300 S900,100 1440,350" stroke="url(#hairGrad1)" stroke-width="1.5" fill="none" opacity="0.6">
+      <animate attributeName="d" dur="8s" repeatCount="indefinite"
+        values="M0,200 C200,150 400,400 600,300 S900,100 1440,350;
+                M0,250 C200,180 400,350 600,280 S950,200 1440,300;
+                M0,200 C200,150 400,400 600,300 S900,100 1440,350"/>
+    </path>
+    <path d="M0,400 C300,350 500,550 700,450 S1100,300 1440,500" stroke="url(#hairGrad1)" stroke-width="1" fill="none" opacity="0.4">
+      <animate attributeName="d" dur="10s" repeatCount="indefinite"
+        values="M0,400 C300,350 500,550 700,450 S1100,300 1440,500;
+                M0,380 C300,420 500,480 700,500 S1100,350 1440,450;
+                M0,400 C300,350 500,550 700,450 S1100,300 1440,500"/>
+    </path>
+    <path d="M200,0 C250,200 100,400 300,600 S500,750 400,900" stroke="url(#hairGrad2)" stroke-width="1" fill="none" opacity="0.3">
+      <animate attributeName="d" dur="12s" repeatCount="indefinite"
+        values="M200,0 C250,200 100,400 300,600 S500,750 400,900;
+                M250,0 C200,200 150,400 250,600 S450,800 350,900;
+                M200,0 C250,200 100,400 300,600 S500,750 400,900"/>
+    </path>
+    <path d="M1200,0 C1150,200 1300,400 1100,600 S900,750 1000,900" stroke="url(#hairGrad2)" stroke-width="1.2" fill="none" opacity="0.25">
+      <animate attributeName="d" dur="9s" repeatCount="indefinite"
+        values="M1200,0 C1150,200 1300,400 1100,600 S900,750 1000,900;
+                M1150,0 C1200,200 1250,400 1050,600 S950,800 950,900;
+                M1200,0 C1150,200 1300,400 1100,600 S900,750 1000,900"/>
+    </path>
+    <!-- African geometric motif -->
+    <g opacity="0.06" transform="translate(80,60)">
+      <rect x="0" y="0" width="80" height="80" stroke="#C9A84C" stroke-width="1" fill="none"/>
+      <rect x="10" y="10" width="60" height="60" stroke="#C9A84C" stroke-width="1" fill="none" transform="rotate(45 40 40)"/>
+      <circle cx="40" cy="40" r="20" stroke="#C9A84C" stroke-width="1" fill="none"/>
+    </g>
+    <g opacity="0.05" transform="translate(1280,700)">
+      <polygon points="0,0 60,0 60,60 0,60" stroke="#C9A84C" stroke-width="1" fill="none"/>
+      <polygon points="10,10 50,10 50,50 10,50" stroke="#C9A84C" stroke-width="1" fill="none" transform="rotate(45 30 30)"/>
+    </g>
+  </svg>
+
+  <div class="hero-content parallax-layer" data-speed="0.3">
+    <div class="hero-eyebrow">— Arte que nasce da raiz —</div>
+    <h1 class="hero-title">
+      <em>Sua coroa,</em>
+      <strong>Sua identidade.</strong>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Tranças que contam histórias. Beleza que nasce da cultura. Arte que vive em você.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5511999999999" target="_blank" class="btn-primary">
+        <span>Agendar agora</span>
+      </a>
+      <a href="#galeria" class="btn-outline">Ver galeria</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Role</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrapper">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">BOX BRAIDS</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">NAGÔ</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">TWIST</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">FULANI</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">KNOTLESS</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">GODDESS BRAIDS</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">SENEGALESA</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">CROCHET</span>
+    <span class="marquee-item light">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">BOX BRAIDS</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">NAGÔ</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">TWIST</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">FULANI</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">KNOTLESS</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">GODDESS BRAIDS</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">SENEGALESA</span>
+    <span class="marquee-item light">✦</span>
+    <span class="marquee-item">CROCHET</span>
+    <span class="marquee-item light">✦</span>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-visual reveal">
+    <div class="sobre-frame g1">
+      <!-- African pattern SVG -->
+      <svg class="sobre-pattern" viewBox="0 0 200 200" fill="none">
+        <rect x="10" y="10" width="180" height="180" stroke="#C9A84C" stroke-width="2"/>
+        <rect x="30" y="30" width="140" height="140" stroke="#C9A84C" stroke-width="1" transform="rotate(45 100 100)"/>
+        <circle cx="100" cy="100" r="60" stroke="#C9A84C" stroke-width="1.5"/>
+        <circle cx="100" cy="100" r="30" stroke="#C9A84C" stroke-width="1"/>
+        <line x1="10" y1="100" x2="190" y2="100" stroke="#C9A84C" stroke-width="0.5"/>
+        <line x1="100" y1="10" x2="100" y2="190" stroke="#C9A84C" stroke-width="0.5"/>
+      </svg>
+      <svg class="sobre-pattern-2" viewBox="0 0 150 150" fill="none">
+        <polygon points="75,10 140,140 10,140" stroke="#C9A84C" stroke-width="1.5"/>
+        <polygon points="75,30 120,130 30,130" stroke="#C9A84C" stroke-width="1"/>
+        <circle cx="75" cy="100" r="30" stroke="#C9A84C" stroke-width="1"/>
+      </svg>
+      <div class="gold-accent-box"></div>
+      <div class="gold-accent-box-br"></div>
+      <div class="sobre-central-text">
+        <span class="big-word">ARTE</span>
+        <span class="small-word">que vem da alma</span>
+        <div style="margin-top:24px;width:1px;height:60px;background:linear-gradient(180deg,var(--gold),transparent);margin-left:auto;margin-right:auto;"></div>
+        <span class="small-word" style="margin-top:12px;">desde a raiz</span>
+      </div>
+      <div class="sobre-number">MV</div>
+    </div>
+  </div>
+
+  <div class="sobre-text">
+    <div class="section-eyebrow reveal">Nossa história</div>
+    <h2 class="section-title reveal">
+      Mais que tranças.<br>
+      <em>Uma declaração.</em>
+    </h2>
+    <div class="sobre-text reveal">
+      <p>Mayara Victoria cresceu ouvindo histórias das suas avós enquanto sentava entre as pernas delas para ter o cabelo trançado. Cada nó, cada fio entrelaçado era um ato de amor, de resistência, de pertencimento.</p>
+      <p>Hoje, ela transforma esse legado em arte. Com mais de 7 anos de experiência, Mayara não apenas trança cabelos — ela cria identidades, celebra raízes e devolve à mulher negra o que sempre foi dela: a coroa.</p>
+      <p>Na estética afro contemporânea, cada trança é um manifesto. Cada estilo, uma escolha consciente. Aqui, beleza e cultura caminham juntas, sem pedir licença.</p>
+    </div>
+    <div class="sobre-stats reveal">
+      <div class="stat">
+        <span class="stat-number">7+</span>
+        <span class="stat-label">Anos de experiência</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">2K+</span>
+        <span class="stat-label">Clientes atendidas</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">15+</span>
+        <span class="stat-label">Estilos exclusivos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="section-eyebrow reveal">Editorial</div>
+  <h2 class="section-title reveal">
+    Cada fio, uma <em>obra.</em>
+  </h2>
+
+  <div class="gallery-grid reveal">
+    <div class="gallery-item g1">
+      <div class="gallery-placeholder">
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2C8 2 5 6 5 10c0 5 7 12 7 12s7-7 7-12c0-4-3-8-7-8z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div class="gallery-label">Box Braids Premium</div>
+      </div>
+      <div class="gallery-overlay">
+        <span class="gallery-tag">Editorial — Box Braids</span>
+      </div>
+    </div>
+    <div class="gallery-item g2">
+      <div class="gallery-placeholder">
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2a8 8 0 100 16A8 8 0 0012 2z"/>
+            <path d="M8 10c0-2.2 1.8-4 4-4s4 1.8 4 4"/>
+          </svg>
+        </div>
+        <div class="gallery-label">Nagô Rainha</div>
+      </div>
+      <div class="gallery-overlay">
+        <span class="gallery-tag">Nagô Clássico</span>
+      </div>
+    </div>
+    <div class="gallery-item g3">
+      <div class="gallery-placeholder">
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 3L4 9v12h16V9l-8-6z"/>
+            <path d="M9 21V12h6v9"/>
+          </svg>
+        </div>
+        <div class="gallery-label">Fulani Gold</div>
+      </div>
+      <div class="gallery-overlay">
+        <span class="gallery-tag">Fulani Braids</span>
+      </div>
+    </div>
+    <div class="gallery-item g4">
+      <div class="gallery-placeholder">
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M6 20v-2a4 4 0 014-4h4a4 4 0 014 4v2"/>
+          </svg>
+        </div>
+        <div class="gallery-label">Twist Moderno</div>
+      </div>
+      <div class="gallery-overlay">
+        <span class="gallery-tag">Twist Urbano</span>
+      </div>
+    </div>
+    <div class="gallery-item g5">
+      <div class="gallery-placeholder">
+        <div class="gallery-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <div class="gallery-label">Knotless Queen</div>
+      </div>
+      <div class="gallery-overlay">
+        <span class="gallery-tag">Knotless Braids</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:48px;" class="reveal">
+    <a href="https://www.instagram.com/" target="_blank" class="btn-outline">
+      Ver portfólio completo no Instagram
+    </a>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-eyebrow reveal">O que fazemos</div>
+  <h2 class="section-title reveal">
+    Estilos que são <em>manifestos.</em>
+  </h2>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="shimmer"></div>
+      <div class="service-number">01</div>
+      <div class="service-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+          <path d="M12 2C8 2 5 6 5 10c0 5 7 12 7 12s7-7 7-12c0-4-3-8-7-8z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <div class="service-name">Box Braids</div>
+      <div class="service-desc">Um clássico eterno reinventado. Perfeito para quem quer uma coroa duradoura e cheia de personalidade. Proteção com estilo, do tamanho que você quiser.</div>
+      <div class="service-price">A partir de consulta</div>
+      <div class="service-tag">Proteção • Versatilidade</div>
+    </div>
+
+    <div class="service-card">
+      <div class="shimmer"></div>
+      <div class="service-number">02</div>
+      <div class="service-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+          <path d="M12 2a8 8 0 100 16A8 8 0 0012 2z"/>
+          <path d="M8 10c0-2.2 1.8-4 4-4s4 1.8 4 4"/>
+        </svg>
+      </div>
+      <div class="service-name">Nagô</div>
+      <div class="service-desc">Raiz pura. Linhas precisas que moldam o rosto e elevam qualquer visual. O estilo que carrega a ancestralidade e seduz pela geometria perfeita.</div>
+      <div class="service-price">A partir de consulta</div>
+      <div class="service-tag">Precisão • Elegância</div>
+    </div>
+
+    <div class="service-card">
+      <div class="shimmer"></div>
+      <div class="service-number">03</div>
+      <div class="service-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </div>
+      <div class="service-name">Twist</div>
+      <div class="service-desc">A leveza que dança. Fios entrelaçados que trazem movimento, volume e uma energia que é só sua. Boho com atitude — para quem não segue tendências, cria.</div>
+      <div class="service-price">A partir de consulta</div>
+      <div class="service-tag">Fluidez • Movimento</div>
+    </div>
+
+    <div class="service-card">
+      <div class="shimmer"></div>
+      <div class="service-number">04</div>
+      <div class="service-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+      </div>
+      <div class="service-name">Knotless Braids</div>
+      <div class="service-desc">O futuro das tranças está aqui. Sem nó, sem tensão, sem limite. Uma técnica suave que respeita seu couro cabeludo e entrega resultados impecáveis.</div>
+      <div class="service-price">A partir de consulta</div>
+      <div class="service-tag">Conforto • Premium</div>
+    </div>
+
+    <div class="service-card">
+      <div class="shimmer"></div>
+      <div class="service-number">05</div>
+      <div class="service-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 8v4l3 3"/>
+        </svg>
+      </div>
+      <div class="service-name">Fulani Braids</div>
+      <div class="service-desc">Inspiradas nas tradições do povo Fulani do oeste africano. Adornos em ouro, contas e padrões únicos que fazem de você uma obra de arte ambulante.</div>
+      <div class="service-price">A partir de consulta</div>
+      <div class="service-tag">Ancestral • Arte</div>
+    </div>
+
+    <div class="service-card">
+      <div class="shimmer"></div>
+      <div class="service-number">06</div>
+      <div class="service-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+          <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+        </svg>
+      </div>
+      <div class="service-name">Goddess Braids</div>
+      <div class="service-desc">Para quem nasceu pra reinar. Tranças grossas, volumosas e majestuosas que tomam conta do ambiente antes de você entrar. Real de verdade.</div>
+      <div class="service-price">A partir de consulta</div>
+      <div class="service-tag">Volume • Presença</div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section id="agendamento">
+  <div class="section-eyebrow" style="justify-content:center;" >Reserve seu horário</div>
+  <h2 class="section-title" style="text-align:center;">
+    Pronta para sua <em>transformação?</em>
+  </h2>
+
+  <div class="booking-box reveal">
+    <div class="booking-icon">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.2">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+    </div>
+    <h3 class="booking-title">
+      Agende diretamente pelo<br><em>WhatsApp</em>
+    </h3>
+    <p class="booking-text">
+      Sem formulário complicado. Sem espera. Fale comigo diretamente, escolha seu estilo e marque seu horário com quem entende de verdade a arte das tranças.
+    </p>
+    <a href="https://wa.me/5511999999999?text=Olá%20Mayara!%20Quero%20agendar%20meu%20horário%20%F0%9F%92%AB" target="_blank" class="btn-whatsapp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M11.998 2.002C6.476 2.002 2 6.478 2 12c0 1.85.504 3.585 1.38 5.078L2 22l5.105-1.336A9.929 9.929 0 0012 22c5.523 0 10-4.477 10-10S17.522 2.002 12 2.002zm0 18.18a8.16 8.16 0 01-4.162-1.138l-.298-.177-3.09.81.824-3.01-.195-.31A8.154 8.154 0 013.838 12c0-4.506 3.668-8.174 8.161-8.174 4.492 0 8.161 3.668 8.161 8.174 0 4.506-3.669 8.182-8.162 8.182z"/>
+      </svg>
+      <span>Agendar via WhatsApp</span>
+    </a>
+    <p class="booking-note">Resposta em até 2 horas · Seg a Sáb · 9h às 19h</p>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="section-eyebrow reveal">Quem já passou por aqui</div>
+  <h2 class="section-title reveal">
+    Palavras que <em>emocionam.</em>
+  </h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial reveal">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">"Sai do salão sentindo que era rainha. As tranças ficaram perfeitas, duraram muito mais do que esperava e todo mundo queria saber onde eu tinha feito. Mayara é artista!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <span class="author-name">Adriana Santos</span>
+          <span class="author-role">Box Braids — São Paulo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial reveal" style="transition-delay:.1s">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">"Nunca me senti tão eu mesma. As Fulani Braids com adornos dourados foram um presente pra minha autoestima. Mayara entende a alma de quem está na cadeira."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">J</div>
+        <div>
+          <span class="author-name">Juliana Oliveira</span>
+          <span class="author-role">Fulani Braids — São Paulo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial reveal" style="transition-delay:.2s">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="testimonial-text">"Fui indicada por uma amiga e não me arrependo. O ambiente é incrível, a Mayara é apaixonada pelo que faz e o resultado fala por si. Voltarei sempre!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">C</div>
+        <div>
+          <span class="author-name">Camila Ferreira</span>
+          <span class="author-role">Knotless Braids — São Paulo</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <!-- African pattern -->
+  <svg class="afro-pattern" style="top:-50px;right:-50px;width:250px;height:250px;" viewBox="0 0 250 250" fill="none">
+    <rect x="10" y="10" width="230" height="230" stroke="#C9A84C" stroke-width="1.5"/>
+    <rect x="30" y="30" width="190" height="190" stroke="#C9A84C" stroke-width="1" transform="rotate(45 125 125)"/>
+    <circle cx="125" cy="125" r="80" stroke="#C9A84C" stroke-width="1"/>
+    <circle cx="125" cy="125" r="40" stroke="#C9A84C" stroke-width="1"/>
+    <circle cx="125" cy="125" r="10" stroke="#C9A84C" stroke-width="1"/>
+  </svg>
+
+  <div class="section-eyebrow reveal">Fale conosco</div>
+  <h2 class="section-title reveal">
+    Vamos criar sua <em>coroa?</em>
+  </h2>
+
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Cada visita é<br><em>uma experiência.</em></h3>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <span class="contact-label">Localização</span>
+          <span class="contact-value">São Paulo, SP — Brasil<br>Atendimento com hora marcada</span>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.09 6.09l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="contact-label">WhatsApp</span>
+          <span class="contact-value">(11) 9 9999-9999</span>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M22 7l-10 7L2 7"/>
+          </svg>
+        </div>
+        <div>
+          <span class="contact-label">E-mail</span>
+          <span class="contact-value">mayaravictoria@trancas.com.br</span>
+        </div>
+      </div>
+
+      <div class="contact-item" style="border:none;margin-bottom:0;padding-bottom:0;">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <div>
+          <span class="contact-label">Horários</span>
+          <span class="contact-value">Seg – Sáb: 9h às 19h<br>Dom: Sob consulta</span>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <h4>Nos siga</h4>
+        <div class="social-grid">
+          <a href="https://www.instagram.com/" target="_blank" class="social-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            Instagram
+          </a>
+          <a href="https://www.tiktok.com/" target="_blank" class="social-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05A6.34 6.34 0 003.15 15.3 6.34 6.34 0 009.49 21.6a6.34 6.34 0 006.34-6.34V8.69a8.12 8.12 0 004.76 1.52V6.74a4.83 4.83 0 01-1-.05z"/>
+            </svg>
+            TikTok
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" class="social-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+            </svg>
+            Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>Envie uma mensagem</h3>
+      <div class="form-group">
+        <label>Seu nome</label>
+        <input type="text" placeholder="Como você se chama?">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp</label>
+        <input type="tel" placeholder="(11) 9 9999-9999">
+      </div>
+      <div class="form-group">
+        <label>Estilo desejado</label>
+        <select>
+          <option value="">Escolha um estilo…</option>
+          <option>Box Braids</option>
+          <option>Nagô</option>
+          <option>Twist</option>
+          <option>Knotless Braids</option>
+          <option>Fulani Braids</option>
+          <option>Goddess Braids</option>
+          <option>Outro / Não sei ainda</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem</label>
+        <textarea placeholder="Me conta mais sobre o que você quer…"></textarea>
+      </div>
+      <button class="btn-submit" onclick="handleSubmit()">Enviar mensagem</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">Mayara Victoria <span>Tranças</span></span>
+      <p>Arte que vem da raiz. Beleza que nasce da cultura. Identidade que pertence a você.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Navegação</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#sobre">Sobre Mayara</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#agendamento">Agendamento</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h5>Serviços</h5>
+      <ul>
+        <li><a href="#servicos">Box Braids</a></li>
+        <li><a href="#servicos">Nagô</a></li>
+        <li><a href="#servicos">Twist</a></li>
+        <li><a href="#servicos">Knotless Braids</a></li>
+        <li><a href="#servicos">Fulani Braids</a></li>
+      </ul>
+    </div>
+    <div>
+      <a href="https://wa.me/5511999999999?text=Olá%20Mayara!%20Quero%20agendar%20meu%20horário%20%F0%9F%92%AB" target="_blank" class="btn-whatsapp" style="font-size:0.6rem;padding:16px 28px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M11.998 2.002C6.476 2.002 2 6.478 2 12c0 1.85.504 3.585 1.38 5.078L2 22l5.105-1.336A9.929 9.929 0 0012 22c5.523 0 10-4.477 10-10S17.522 2.002 12 2.002zm0 18.18a8.16 8.16 0 01-4.162-1.138l-.298-.177-3.09.81.824-3.01-.195-.31A8.154 8.154 0 013.838 12c0-4.506 3.668-8.174 8.161-8.174 4.492 0 8.161 3.668 8.161 8.174 0 4.506-3.669 8.182-8.162 8.182z"/>
+        </svg>
+        <span>Agendar agora</span>
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Mayara Victoria Tranças. Todos os direitos reservados.</p>
+    <p>Feito com <span style="color:var(--gold)">✦</span> e muito amor pelas tranças</p>
+  </div>
+</footer>
+
+<script>
+// ── CURSOR ──────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+let mx = 0, my = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+function animateTrail() {
+  trail.style.left = mx + 'px';
+  trail.style.top = my + 'px';
+  requestAnimationFrame(animateTrail);
+}
+animateTrail();
+
+// Cursor grow on hover
+document.querySelectorAll('a, button, .service-card, .gallery-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+    trail.style.width = '60px'; trail.style.height = '60px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    trail.style.width = '36px'; trail.style.height = '36px';
+  });
+});
+
+// ── NAV SCROLL ──────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', scrollY > 60);
+});
+
+// ── REVEAL ON SCROLL ────────────────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(r => observer.observe(r));
+
+// ── PARALLAX HERO ───────────────────────────────────────
+const parallaxLayers = document.querySelectorAll('.parallax-layer');
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  parallaxLayers.forEach(l => {
+    const speed = parseFloat(l.dataset.speed) || 0.3;
+    l.style.transform = `translateY(${sy * speed}px)`;
+  });
+});
+
+// ── GOLD PARTICLES ──────────────────────────────────────
+const canvas = document.getElementById('particlesCanvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const particles = Array.from({length: 60}, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  size: Math.random() * 2 + 0.5,
+  speedX: (Math.random() - 0.5) * 0.4,
+  speedY: -Math.random() * 0.6 - 0.2,
+  opacity: Math.random() * 0.6 + 0.1,
+  life: Math.random(),
+}));
+
+function drawParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.x += p.speedX;
+    p.y += p.speedY;
+    p.life -= 0.003;
+    if (p.life <= 0 || p.y < -10) {
+      p.x = Math.random() * canvas.width;
+      p.y = canvas.height + 10;
+      p.life = Math.random() * 0.7 + 0.3;
+      p.opacity = Math.random() * 0.5 + 0.1;
+    }
+    const alpha = p.opacity * p.life;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201,168,76,${alpha})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ── GALLERY INTERACTION ─────────────────────────────────
+document.querySelectorAll('.gallery-item').forEach(item => {
+  item.addEventListener('mousemove', e => {
+    const rect = item.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    item.style.transform = `perspective(800px) rotateY(${x/30}deg) rotateX(${-y/30}deg) scale(1.02)`;
+  });
+  item.addEventListener('mouseleave', () => {
+    item.style.transform = '';
+  });
+});
+
+// ── SERVICE CARD 3D ─────────────────────────────────────
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    card.style.transform = `perspective(600px) rotateY(${x/25}deg) rotateX(${-y/25}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// ── FORM SUBMIT ─────────────────────────────────────────
+function handleSubmit() {
+  const btn = document.querySelector('.btn-submit');
+  btn.textContent = '✓ Mensagem enviada!';
+  btn.style.background = '#25a550';
+  btn.style.color = '#fff';
+  setTimeout(() => {
+    btn.textContent = 'Enviar mensagem';
+    btn.style.background = '';
+    btn.style.color = '';
+  }, 3000);
+}
+
+// ── SMOOTH NAV SCROLL ───────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+// ── INTRO COMPLETE ──────────────────────────────────────
+setTimeout(() => {
+  document.getElementById('intro').style.display = 'none';
+}, 4300);
+</script>
+</body>
+</html>
